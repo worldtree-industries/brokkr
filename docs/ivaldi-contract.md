@@ -43,16 +43,16 @@ Which other Manifest Settings Brokkr accepts is decided in [Which Manifest Setti
   - The exact rule (the most recent Release at or before this one that changed the Deployable) is in [Research: how a Release maps to one image per Deployable](https://github.com/worldtree-industries/brokkr/issues/4).
 - **`http`:** run as a long-running service. Set the `PORT` environment variable from `port`.
 - **`job` schedules:**
-  - `none`: run once per Deploy.
-  - `hourly`, `daily`, `weekly`, `monthly`: expand into a cron expression with **stable jitter**, derived from a hash of the Project and Binary names. It must be deterministic, so the schedule doesn't move between Deploys.
-  - A raw cron expression is used as-is.
+  - `none`: never runs on its own; it runs only when a person or an agent starts a Run (`brokkr run`). This replaces Ivaldi's original "run once per Deploy"; see [How each Kind becomes Kubernetes resources](https://github.com/worldtree-industries/brokkr/issues/13) and [ivaldi#25](https://github.com/worldtree-industries/ivaldi/issues/25).
+  - `hourly`, `daily`, `weekly`, `monthly`: expand into a cron expression with **stable jitter**, derived from a hash of the Project and Binary names. It must be deterministic, so the schedule doesn't move between Deploys. The algorithm (FNV-1a 64 of `<project>/<binary>`, in UTC) is in [How each Kind becomes Kubernetes resources](https://github.com/worldtree-industries/brokkr/issues/13).
+  - A raw cron expression is used as-is, in the Binary's `timezone` (default `Etc/UTC`).
 - **Render per Deployable:** turn each Deployable's Manifest entry, with Org Defaults, into Desired State for its Target.
 
 ## Open questions Ivaldi raised
 
 - How Brokkr finds Projects to deploy (repo list, org scan, webhook). See [How brokkr discovers Projects and Releases](https://github.com/worldtree-industries/brokkr/issues/9).
 - Which Environments exist and how promotion between them works. v1 is `prod` only; see [How Environments and their Targets are defined, and how Deployables are placed on Targets](https://github.com/worldtree-industries/brokkr/issues/18).
-- The exact jitter algorithm and its hash inputs. See [How each Kind becomes Kubernetes resources](https://github.com/worldtree-industries/brokkr/issues/13).
+- The exact jitter algorithm and its hash inputs. Decided in [How each Kind becomes Kubernetes resources](https://github.com/worldtree-industries/brokkr/issues/13).
 - Whether the Manifest declares database needs that Brokkr provisions (CloudNativePG), and how migrations run. Out of scope for v1, which only references existing infrastructure; tracked in worldtree-industries/ivaldi#1.
 - Probe wiring. mjolnir's router serves `/livez`, `/readyz` and `/startupz`, so an `http` Deployable's liveness, readiness and startup probes should point at those. The termination grace period must exceed the app's drain budget. Freshly generated `http` Binaries report not-ready until their readiness check is implemented.
 
