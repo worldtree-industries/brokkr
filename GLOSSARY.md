@@ -56,6 +56,10 @@ _Avoid_: Override (Mimir uses that word for config values)
 A single push-button action that puts one or more Deployables of one Project, each at a chosen Release, into one Environment.
 _Avoid_: Rollout, sync, push
 
+**Run**:
+An execution of a `job` Deployable started by a person or an agent, outside any Deploy.
+_Avoid_: Trigger, invocation, execution
+
 **Rollback**:
 A Deploy that puts a Deployable at an older Release than the one it's at in that Environment.
 _Avoid_: Revert, downgrade
