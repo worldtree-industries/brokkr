@@ -85,3 +85,7 @@ _Avoid_: Reconciler, operator, controller
 **Applier**:
 The part of an Agent that makes one Target match its Desired State, for one Platform.
 _Avoid_: Syncer, deployer
+
+**Break-glass**:
+A mode an Agent is put into by hand during an incident, in which it stops making its Target match the Desired State and people may change Deployables directly.
+_Avoid_: Maintenance mode, pause
