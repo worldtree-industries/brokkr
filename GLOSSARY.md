@@ -28,11 +28,11 @@ A kind of runtime a Deployable can run on, such as Kubernetes or a plain Docker 
 _Avoid_: Backend, runtime
 
 **Target**:
-One running instance of a Platform within an Environment, named `<environment>/<name>`: for example `prod/togekiss` (a Kubernetes cluster) or `prod/llm` (a Docker host).
+The one running instance of a Platform that an Environment runs on, such as the Kubernetes cluster togekiss for `prod`. No two Environments share one.
 _Avoid_: Cluster, host, node
 
 **Environment**:
-One of the fixed stages defined in mjolnir (`dev`, `staging`, `prod`) that a Release is deployed into. An Environment is made up of one or more Targets.
+One of the fixed stages defined in mjolnir (`dev`, `staging`, `prod`) that a Release is deployed into. Each Environment runs on exactly one Target.
 _Avoid_: Cluster, stage
 
 **Load Balancer**:
