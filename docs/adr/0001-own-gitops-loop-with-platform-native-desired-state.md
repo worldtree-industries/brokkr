@@ -16,4 +16,5 @@ Brokkr is split into a Control Plane and one Agent per Target, with no network A
 
 - The Desired State may use only stock or already-installed resource types (for example `HTTPRoute`, `OnePasswordItem`), never Brokkr-specific CRDs, and it must contain no unresolved templating.
 - Every new Platform costs two implementations: a Renderer and an Applier.
+- **Note (2026-12-22):** mixing Platforms within one Environment, cited above against Flux and Argo, was later dropped. Each Environment now runs on exactly one Target ([How Environments and their Targets are defined](https://github.com/worldtree-industries/brokkr/issues/18)). This decision still stands: neither tool reaches a plain Docker host, and we still want our own platform-agnostic seam.
 - On Kubernetes the Agent is the only writer to the Deployables it manages. People get read-only `kubectl` unless they hold an elevated devops role.
